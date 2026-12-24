@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Scoutdeck · FRC scouting</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<h1><svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true"><path fill="#ff753c" d="M21 1 39 11 30 16 21 11 12 16 39 24 39 31 21 41 3 31 12 26 21 31 29 26 3 19 3 11Z"/></svg>Scoutdeck</h1>
+<nav aria-label="Views"><button id="scout" aria-pressed="true"><i data-icon="clipboard"></i>Scout</button><button id="log" aria-pressed="true"><i data-icon="list"></i>Match log</button><button id="avg" aria-pressed="false"><i data-icon="chart"></i><span class="wide">Team averages</span><span class="narrow">Teams</span></button></nav>
+<div class="tools"><button id="config"><i data-icon="tune"></i>Form builder</button><button id="data"><i data-icon="database"></i><span>Backup <span class="wide">&amp; data</span></span></button></div>
+</div></header>
+<main class="wrap">
+<div class="health"><small id="storage"><i data-icon="check"></i>Local storage</small><small id="offline" role="status">Checking offline access…</small></div>
+<div id="warning" role="alert" hidden></div>
+<div class="layout">
+<section class="card entry">
+<div class="entryHead"><h2><i data-icon="clipboard"></i><span id="mode">New match</span></h2><button id="custom"><i data-icon="tune"></i>Customize</button></div>
+<form id="entry">
+<label>Event<input id="event" list="events" placeholder="e.g. District Championship" required maxlength="80"></label>
+<datalist id="events"></datalist>
+<div class="pair"><label>Match<input id="match" required maxlength="30" placeholder="e.g. Q12"></label>
+<label>Team number<input id="team" type="number" inputmode="numeric" required min="1" max="99999" placeholder="e.g. 254"></label></div>
+<div id="values"></div><div id="history" hidden></div>
+<label>Notes <small>(optional)</small><textarea id="notes" maxlength="2000" rows="2" placeholder="Defense, reliability, standout plays…"></textarea></label>
+<div class="actions"><button id="cancel" type="button" hidden>Cancel</button><button class="primary" id="save"><i data-icon="plus"></i><span id="submitLabel">Save match</span></button></div>
+<p role="alert" id="error"></p>
+</form>
+</section>
+<section class="card results">
+<div class="heading"><h2><span id="title">Match log</span><span id="count">0</span></h2><button id="export"><i data-icon="download"></i>Export CSV</button></div>
+<div class="filters"><div><i data-icon="search"></i><input type="search" aria-label="Search teams, matches and notes" id="query" placeholder="Search teams, matches, notes…"></div>
+<select id="filter" aria-label="Filter by event"><option value="">All events</option></select></div>
+<div id="results"></div>
+</section>
+</div>
+</main>
+<dialog aria-labelledby="dialogTitle"><div class="heading"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="body"></div><p role="alert" id="problem"></p></dialog>
+<div id="status" role="status"></div>
+</body></html>
